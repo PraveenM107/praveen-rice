@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murugan Rice Mill — Salem, Tamil Nadu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8963E;
+    --gold-light: #E8B86D;
+    --brown: #3E2A1A;
+    --cream: #FDF6EC;
+    --rust: #8B3A1A;
+    --green: #3B5E2B;
+    --white: #FFFDF8;
+    --text: #2A1A0E;
+    --text-light: #6B5040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--brown);
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,150,62,0.18) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8963E' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .header-grain {
+    position: absolute;
+    font-size: 11rem;
+    opacity: 0.04;
+    font-family: serif;
+    user-select: none;
+    animation: drift 20s ease-in-out infinite;
+  }
+  .header-grain:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; }
+  .header-grain:nth-child(2) { top: 60%; right: 5%; animation-delay: -7s; font-size: 8rem; }
+  .header-grain:nth-child(3) { bottom: 10%; left: 20%; animation-delay: -13s; font-size: 6rem; }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(200,150,62,0.15);
+    border: 1px solid rgba(200,150,62,0.4);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeUp 1s ease both;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.05;
+    position: relative;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  header h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .header-tagline {
+    margin-top: 1.2rem;
+    color: rgba(253,246,236,0.65);
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    position: relative;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .header-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: 0.3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--brown);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(200,150,62,0.5);
+    color: var(--gold-light);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(253,246,236,0.35);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-hint svg { width: 18px; height: 18px; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--brown);
+    border-bottom: 1px solid rgba(200,150,62,0.2);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    backdrop-filter: blur(10px);
+  }
+
+  nav a {
+    color: rgba(253,246,236,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 1.5rem; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--brown);
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--gold);
+    padding: 2.5rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    text-align: center;
+  }
+
+  .stat-item {
+    padding: 1.5rem 1rem;
+    background: var(--gold);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--brown);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(62,42,26,0.75);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); }
+
+  .services-intro {
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    text-align: center;
+  }
+
+  .services-intro p {
+    margin-top: 1rem;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid rgba(200,150,62,0.15);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(62,42,26,0.1);
+    border-color: rgba(200,150,62,0.3);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--brown);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .service-card ul li {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    padding: 0.3rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .service-card ul li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* ── FLOUR SECTION ── */
+  #flour {
+    background: var(--brown);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #flour::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8963E' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .flour-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+  }
+
+  .flour-text .section-label { color: var(--gold-light); }
+  .flour-text .section-label::before { background: var(--gold-light); }
+  .flour-text h2 { color: var(--cream); }
+
+  .flour-text p {
+    color: rgba(253,246,236,0.65);
+    margin: 1rem 0 2rem;
+    line-height: 1.7;
+  }
+
+  .flour-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .chip {
+    background: rgba(200,150,62,0.12);
+    border: 1px solid rgba(200,150,62,0.3);
+    color: var(--gold-light);
+    padding: 0.45rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.83rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+  }
+
+  .chip:hover {
+    background: rgba(200,150,62,0.25);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .flour-visual {
+    aspect-ratio: 4/3;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .flour-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) saturate(1.1);
+  }
+
+  .flour-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(200,150,62,0.25);
+    border-radius: 0.5rem;
+    pointer-events: none;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-image::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 2px solid var(--gold);
+    border-radius: 0.7rem;
+    z-index: -1;
+    opacity: 0.3;
+  }
+
+  .about-text p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-top: 1rem;
+    font-size: 0.97rem;
+  }
+
+  .about-text p + p { margin-top: 0.8rem; }
+
+  .highlight-box {
+    margin-top: 2rem;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 0.3rem 0.3rem 0;
+  }
+
+  .highlight-box p {
+    margin: 0 !important;
+    font-style: italic;
+    color: var(--brown) !important;
+    font-size: 0.95rem !important;
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info h2 { margin-bottom: 1.5rem; }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(200,150,62,0.15);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-value {
+    font-size: 0.97rem;
+    color: var(--brown);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a.contact-value:hover { color: var(--gold); }
+
+  .contact-map {
+    background: var(--brown);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    color: rgba(253,246,236,0.5);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(200,150,62,0.2);
+  }
+
+  .contact-map span { font-size: 2.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    border-top: 1px solid rgba(200,150,62,0.2);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  footer p {
+    color: rgba(253,246,236,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .flour-inner,
+    .about-inner,
+    .contact-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .flour-visual { order: -1; }
+
+    nav { overflow-x: auto; justify-content: flex-start; }
+    nav a { padding: 0.9rem 1rem; white-space: nowrap; }
+
+    section { padding: 3.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="header-grain">🌾</span>
+  <span class="header-grain">🌾</span>
+  <span class="header-grain">🌾</span>
+
+  <div class="badge">Established · Salem, Tamil Nadu</div>
+  <h1>Murugan<span>Rice Mill</span></h1>
+  <p class="header-tagline">Pure grain. Honest milling. Delivered with care.</p>
+
+  <div class="header-cta">
+    <a href="#services" class="btn btn-primary">Our Services</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#services">Services</a>
+  <a href="#flour">Flour Grinding</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num">7+</div>
+    <div class="stat-label">Services Offered</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Pack Sizes Available</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Flour Varieties</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Hygienic Processing</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro reveal">
+    <div class="section-label">What We Do</div>
+    <h2>Complete Rice Mill Services</h2>
+    <p>From paddy cleaning to final packaging — we handle every step of the milling process with care, precision, and decades of trusted expertise.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <span class="service-icon">🌾</span>
+      <h3>Paddy Cleaning</h3>
+      <ul>
+        <li>Removes dust, stones and foreign matter</li>
+        <li>Cleans raw paddy before milling begins</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">⚙️</span>
+      <h3>Rice Milling</h3>
+      <ul>
+        <li>Removes husk and bran layers efficiently</li>
+        <li>Produces clean, edible, high-quality rice</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">✨</span>
+      <h3>Rice Polishing</h3>
+      <ul>
+        <li>Improves the appearance of milled rice</li>
+        <li>Enhances texture and overall grain quality</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">📊</span>
+      <h3>Grading & Sorting</h3>
+      <ul>
+        <li>Separates rice by size and quality grade</li>
+        <li>Consistent, uniform batches every time</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">📦</span>
+      <h3>Packaging</h3>
+      <ul>
+        <li>Available in 5kg, 10kg, 25kg and 50kg bags</li>
+        <li>Safe, hygienic and tamper-proof packing</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🚚</span>
+      <h3>Bulk Supply</h3>
+      <ul>
+        <li>Wholesale supply for large-volume buyers</li>
+        <li>Reliable delivery to retailers and hotels</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">♻️</span>
+      <h3>By-product Sales</h3>
+      <ul>
+        <li>Rice Bran — ideal for oil and animal feed</li>
+        <li>Rice Husk and quality Broken Rice</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- FLOUR SECTION -->
+<section id="flour">
+  <div class="flour-inner">
+    <div class="flour-text reveal">
+      <div class="section-label">Freshly Ground</div>
+      <h2>Flour Grinding Services</h2>
+      <p>We grind a wide variety of flours fresh to order — ensuring maximum freshness, fine texture and pure flavour with no additives or preservatives.</p>
+
+      <div class="flour-chips">
+        <span class="chip">🌾 Wheat Flour</span>
+        <span class="chip">🍚 Rice Flour</span>
+        <span class="chip">🌶 Chilly Flour</span>
+        <span class="chip">🌽 Corn Flour</span>
+        <span class="chip">🫘 Chickpea Flour</span>
+        <span class="chip">🌿 Gavar Flour</span>
+        <span class="chip">🥣 Idli Flour</span>
+      </div>
+    </div>
+
+    <div class="flour-visual reveal">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2025/8/536414580/XD/YY/HE/75463380/30hp-roller-flour-mill-machine-250x250.png" alt="Flour Mill Machine">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image reveal">
+      <img src="https://articles.connectnigeria.com/wp-content/uploads/2025/01/rice-mill-jpg-1536x1158.webp" alt="Murugan Rice Mill">
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <h2>About Murugan Rice Mill</h2>
+      <p>Murugan Rice Mill has been a trusted name in rice processing and flour grinding in Salem, Tamil Nadu. We specialise in paddy cleaning, rice milling, wheat flour grinding, chilli powder, corn powder, and idli flour preparation for functions and daily use.</p>
+      <p>Our facility is equipped with modern milling machines that ensure consistent quality and hygiene. We take pride in delivering pure, clean products that families and businesses can rely on.</p>
+      <p>From small household orders to large wholesale contracts, we serve customers across the region with the same commitment to quality and honesty.</p>
+      <div class="highlight-box">
+        <p>"Our goal is to provide clean, hygienic, and high-quality products to every customer we serve."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-label">Reach Us</div>
+      <h2>Contact Us</h2>
+
+      <div class="contact-item">
+        <div class="contact-icon">🏭</div>
+        <div>
+          <div class="contact-label">Mill Name</div>
+          <span class="contact-value">Murugan Rice Mill</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <a href="tel:+911234567890" class="contact-value">+91 1234567890</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <a href="mailto:muruganricemill@gmail.com" class="contact-value">muruganricemill@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <span class="contact-value">Salem, Tamil Nadu, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-map reveal">
+      <span>📍</span>
+      <div style="text-align:center; padding: 0 2rem;">
+        <strong style="color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 1.1rem;">Salem, Tamil Nadu</strong>
+        <p style="margin-top: 0.4rem; font-size: 0.8rem; color: rgba(253,246,236,0.4);">India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Murugan Rice Mill</div>
+  <p>Salem, Tamil Nadu, India</p>
+  <p>© 2026 Murugan Rice Mill. All rights reserved.</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

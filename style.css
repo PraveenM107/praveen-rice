@@ -1,0 +1,82 @@
+body{
+font-family: Arial;
+margin:0;
+background-color:bisque;
+}
+
+header{
+background:palegreen;
+color:darkgreen;
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:rgb(149, 190, 69);
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:rgb(10, 128, 10);
+margin:10px;
+text-decoration:none;
+}
+
+section{
+padding:20px;
+
+}
+
+.text ul{
+line-height:1.8;
+}
+
+.wheat-section ul{
+font-size:14px;
+color:#5c5c5c;
+background-color: rgb(191, 210, 183);
+padding: 30px;
+}
+
+/* Section layout */
+.wheat-section{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:40px;
+gap:60px;
+max-width: 1100px;
+margin: 0 auto;
+
+}
+
+/* Reverse layout */
+.wheat-section.reverse{
+
+flex-direction:row-reverse;
+padding: 10px;
+color: black;
+}
+
+
+
+/* Image */
+section img{
+width:600px;
+height:500px;
+border-radius:10px;
+object-fit:cover;
+
+}
+
+/* Footer */
+footer{
+background:rgb(210, 205, 151);
+color:rgb(66, 54, 54);
+text-align:center;
+padding:10px;
+}
+b{
+    color: black;
+}
